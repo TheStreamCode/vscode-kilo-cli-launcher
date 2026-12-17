@@ -119,7 +119,7 @@ The runtime intentionally has two small modules. `src/extension.ts` connects VS 
 
 Open a [GitHub issue](https://github.com/TheStreamCode/vscode-kilo-cli-launcher/issues) for bugs and feature requests, or read [`SUPPORT.md`](SUPPORT.md) for the information to include. Maintenance can be supported through [GitHub Sponsors](https://github.com/sponsors/TheStreamCode).
 
-Need one launcher for every agent? [Super CLI](https://marketplace.visualstudio.com/items?itemName=mikesoft.vscode-super-cli) is a single sidebar for Claude Code, Codex, Copilot, Cursor, Grok, Kilo, Antigravity, OpenCode, and more.
+Need one launcher for every agent? [Super CLI](https://github.com/TheStreamCode/super-cli) is a single sidebar for Claude Code, Codex, Copilot, Cursor, Grok, Kilo, Antigravity, OpenCode, and more.
 
 ## Contributing
 
