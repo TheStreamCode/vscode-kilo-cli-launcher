@@ -207,29 +207,28 @@ test('SUPPORT explains when to use issues and when to contact the maintainer dir
   assert.match(support, /^# Support$/m);
   assert.match(support, /GitHub Issues/);
   assert.match(support, /VS Code version/);
-  assert.match(support, /info@mikesoft\.it/);
+  assert.match(support, /michael@mikesoft\.it/);
   assert.match(support, /https:\/\/mikesoft\.it/);
 });
 
-test('docs directory includes an index for engineering documents', () => {
+test('docs directory publishes only user-facing documentation assets', () => {
   const docsReadme = readText('docs/README.md');
 
   assert.match(docsReadme, /^# Documentation$/m);
   assert.match(docsReadme, /root `README\.md`/);
-  assert.match(docsReadme, /`specs\/`/);
-  assert.match(docsReadme, /`plans\/`/);
-  assert.match(docsReadme, /`security-review-2026-08-01\.md`/);
-  assert.match(docsReadme, /`security-review-2026-08-08\.md`/);
-  assert.equal(fs.existsSync(path.join(rootDir, 'docs', 'security-review-2026-08-01.md')), true);
-  assert.equal(fs.existsSync(path.join(rootDir, 'docs', 'security-review-2026-08-08.md')), true);
-  assert.doesNotMatch(docsReadme, /interactive terminal install prompt/i);
+  assert.match(docsReadme, /`images\/github-social-preview\.png`/);
+  assert.equal(fs.existsSync(path.join(rootDir, 'docs', 'security-review-2026-08-01.md')), false);
+  assert.equal(fs.existsSync(path.join(rootDir, 'docs', 'security-review-2026-08-08.md')), false);
+  assert.equal(fs.existsSync(path.join(rootDir, 'docs', 'plans')), false);
+  assert.equal(fs.existsSync(path.join(rootDir, 'docs', 'specs')), false);
+  assert.equal(readText('.github/CODEOWNERS').trim(), '* @TheStreamCode');
 });
 
 test('SECURITY offers private vulnerability reporting channels', () => {
   const securityPolicy = readText('SECURITY.md');
 
   assert.match(securityPolicy, /security\/advisories\/new/);
-  assert.match(securityPolicy, /info@mikesoft\.it/);
+  assert.match(securityPolicy, /michael@mikesoft\.it/);
   assert.match(securityPolicy, /do not report security vulnerabilities through public GitHub issues/i);
 });
 
@@ -276,9 +275,10 @@ test('release metadata and changelog stay aligned with package.json', () => {
   const citation = readText('CITATION.cff');
   const releaseDate = '2026-08-08';
 
-  assert.match(changelog, /^## Unreleased$/m);
-  assert.match(changelog, new RegExp(`^## ${packageJson.version.replaceAll('.', '\\.')}$$`, 'm'));
-  assert.match(changelog, new RegExp(`^Released ${releaseDate}\\.`, 'm'));
+  assert.match(changelog, /Keep a Changelog/);
+  assert.match(changelog, /^## \[Unreleased\]$/m);
+  assert.match(changelog, new RegExp(`^## \\[${packageJson.version.replaceAll('.', '\\.')}\\] - ${releaseDate}$`, 'm'));
+  assert.match(changelog, new RegExp(`^\\[${packageJson.version.replaceAll('.', '\\.')}\\]: https:\\/\\/`, 'm'));
   assert.match(citation, new RegExp(`^version: "${packageJson.version.replaceAll('.', '\\.')}"$$`, 'm'));
   assert.match(citation, new RegExp(`^date-released: "${releaseDate}"$$`, 'm'));
 });

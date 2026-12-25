@@ -28,4 +28,4 @@ Use [GitHub Discussions](https://github.com/TheStreamCode/vscode-kilo-cli-launch
 For general questions, private contact, or maintainer inquiries:
 
 - Website: [mikesoft.it](https://mikesoft.it)
-- Email: [info@mikesoft.it](mailto:info@mikesoft.it)
+- Email: [michael@mikesoft.it](mailto:michael@mikesoft.it)
